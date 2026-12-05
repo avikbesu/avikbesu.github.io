@@ -17,13 +17,14 @@
 │   ├── components.css         # buttons, cards, badges, tags, timeline, toast…
 │   └── print.css              # @media print (loaded with media="print")
 ├── js/
-│   ├── theme-init.js          # tiny, INLINE in <head> (copy into HTML); prevents theme flash
 │   └── main.js                # deferred ES module: theme toggle, nav, scroll-spy, filters, copy
+#   (theme-init is an INLINE <script> in each page <head>; keep it identical in index.html and 404.html —
+#    its sha256 is whitelisted in the CSP meta tag, so re-hash whenever it changes)
 ├── assets/
 │   ├── fonts/                 # self-hosted WOFF2
 │   ├── img/                   # og-image.png (1200×630), project screenshots (AVIF/WebP + fallback)
 │   ├── icons/sprite.svg
-│   └── docs/resume.pdf
+│   └── resume/avik-mandal-de-ai-se.pdf   # generated — see docs/resume-pdf.md
 ├── projects/<slug>/index.html # only if a project deserves a case study
 └── .claude/                   # this documentation
 ```

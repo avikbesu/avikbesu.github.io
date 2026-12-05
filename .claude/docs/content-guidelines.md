@@ -2,6 +2,16 @@
 
 Content comes from the site owner. **Never invent** employers, titles, dates, metrics, certifications, links or quotes. If something is missing, insert `<!-- TODO(content): … -->` (and a visible neutral placeholder only in local drafts) and ask.
 
+## Naming: internal system names
+Résumé material often contains employer-internal project, platform, tool and codename labels. **Default: don't publish them** — replace each with a short descriptive phrase that says what it is:
+- internal architecture-modelling tool → "enterprise architecture repository"
+- internal data-catalog product → "enterprise data catalog"
+- internal portal at the current employer → "Enterprise Service Domain Platform"
+
+**Owner-approved exceptions (use these names as written):** *SC Nexus / Nexus* — the Banking-as-a-Service data platform at Standard Chartered GBS. Say "Nexus Banking-as-a-Service data platform" where it adds clarity.
+
+Public, widely known technologies (Spark, Airflow, Jira, Kubernetes…) keep their names. Employer and client names appear only where the owner has chosen to show them. When unsure whether a name is internal, ask the owner before publishing it.
+
 ## Voice
 - First person implied, active voice, concrete, confident but not boastful.
 - Short sentences. No filler ("passionate", "results-driven", "synergy", "rockstar").

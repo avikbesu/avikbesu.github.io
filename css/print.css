@@ -1,0 +1,93 @@
+/* ==========================================================================
+   Print — turns the page into a clean one-document résumé
+   ========================================================================== */
+
+@page {
+  margin: 14mm;
+}
+
+body {
+  background: #fff !important;
+  color: #000 !important;
+  font-size: 10pt;
+}
+
+.site-header,
+.hero::before,
+.hero__cta,
+.filter,
+.toast,
+.skip-link,
+.js-only,
+.contact__copy {
+  display: none !important;
+}
+
+.reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.hero,
+.section {
+  padding-block: 6mm !important;
+  background: none !important;
+  border: 0 !important;
+}
+
+.hero__name {
+  font-size: 22pt;
+  color: #000;
+}
+
+.hero__title,
+.metric__value,
+.section__eyebrow,
+a {
+  color: #000 !important;
+}
+
+.hero__bio,
+.card__text,
+.bullets,
+.timeline__org,
+.metric__label,
+.section__subtitle {
+  color: #222 !important;
+}
+
+.card,
+.metric,
+.contact {
+  background: none !important;
+  border: 1px solid #bbb !important;
+  box-shadow: none !important;
+  break-inside: avoid;
+  padding: 4mm !important;
+}
+
+.timeline__item {
+  break-inside: avoid;
+}
+
+.timeline::before,
+.timeline__item::before {
+  display: none;
+}
+
+.timeline {
+  padding-left: 0;
+}
+
+/* Show link targets on paper */
+a[href^="http"]::after {
+  content: " (" attr(href) ")";
+  font-size: 8pt;
+  word-break: break-all;
+}
+
+.nav__link::after,
+.btn::after,
+.nav__brand::after {
+  content: none !important;
+}

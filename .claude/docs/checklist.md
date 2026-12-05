@@ -4,6 +4,7 @@
 - [ ] Uses design tokens only (no raw hex/px for colors, radii, spacing in components)
 - [ ] Works in **dark and light** themes (toggle, then hard-reload each)
 - [ ] Checked at **360px, 768px, 1280px**; no horizontal scroll
+- [ ] **Drag the window** from 320px to 2560px: no overflow, hero text/cards/highlights span the same container as the nav, grid items in a row share heights, nothing wraps awkwardly (e.g. a number splitting across lines)
 - [ ] Keyboard-only: tab order sensible, focus ring always visible, Esc closes menus
 - [ ] No inline styles / handlers; no console errors; no unused CSS/JS added
 - [ ] Page is still readable with JavaScript disabled

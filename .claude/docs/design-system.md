@@ -33,7 +33,7 @@ Inline in `<head>`, before the stylesheet (prevents flash of wrong theme):
 
 Toggle: a real `<button>` with `aria-pressed` or a dynamic `aria-label` ("Switch to light theme"). Follow OS changes only until the user picks explicitly.
 
-## Starting tokens (adapt the accent to your brand)
+## Current tokens (implemented in `css/tokens.css`; all text pairs verified ≥ 4.5:1 in both themes)
 
 | Token | Dark | Light |
 |---|---|---|
@@ -42,12 +42,13 @@ Toggle: a real `<button>` with `aria-pressed` or a dynamic `aria-label` ("Switch
 | `--color-surface` | `#111a2e` | `#ffffff` |
 | `--color-surface-hover` | `#16223b` | `#f8fafc` |
 | `--color-fg` | `#f1f5f9` | `#0f172a` |
-| `--color-fg-muted` | `#94a3b8` | `#475569` |
+| `--color-fg-muted` | `#9aa8bc` | `#475569` |
 | `--color-fg-subtle` | `#64748b` | `#64748b` (decorative only — fails AA for body text) |
 | `--color-border` | `#1e293b` | `#e2e8f0` |
-| `--color-accent` | `#38bdf8` | `#0284c7` |
-| `--color-accent-hover` | `#7dd3fc` | `#0369a1` |
-| `--color-accent-fg` (text on accent) | `#090d16` | `#ffffff` |
+| `--color-control-border` | `#64748b` | `#64748b` (≥ 3:1: borders that identify buttons/filters) |
+| `--color-accent` | `#2dd4bf` (teal) | `#0f766e` |
+| `--color-accent-hover` | `#5eead4` | `#115e59` |
+| `--color-accent-fg` (text on accent) | `#04110f` | `#ffffff` |
 | `--color-accent-subtle` | accent @ 12% | accent @ 8% |
 
 Rules:

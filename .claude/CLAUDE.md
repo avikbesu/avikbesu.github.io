@@ -14,6 +14,7 @@ Structure and patterns are borrowed; **content, copy and branding are never copi
 | `docs/engineering-practices.md` | HTML semantics, a11y, performance, SEO, JS, deploy |
 | `docs/content-guidelines.md` | writing or editing visible text |
 | `docs/reference-review.md` | wondering why a decision was made, or what to improve over the reference |
+| `docs/resume-pdf.md` | the résumé content changes (the PDF must match the site) |
 | `docs/checklist.md` | before every commit / publish |
 
 ## Non-negotiables

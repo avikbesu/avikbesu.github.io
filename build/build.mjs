@@ -181,7 +181,12 @@ async function main() {
     return;
   }
 
-  if (!noRender) await render(d, resumeHtml);
+  if (!noRender) {
+    await render(d, resumeHtml);
+  } else if (fs.existsSync(path.join(ROOT, "assets/resume"))) {
+    // No Chromium in this mode: reuse the committed PDF so the "Download résumé" link works in a local preview.
+    fs.cpSync(path.join(ROOT, "assets/resume"), path.join(DIST, "assets/resume"), { recursive: true });
+  }
 
   const index = renderSite(d, ver);
   const notFound = render404(d, ver);

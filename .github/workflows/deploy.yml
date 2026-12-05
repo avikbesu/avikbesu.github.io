@@ -6,11 +6,11 @@ name: resume.yaml → PDF + website
 #                     then verify the live site is up and serving this build
 # 3. Summary of every stage (completed / skipped / failed + error message) on the run page
 #
-# Pull requests run the validation and both builds as a dry run: nothing is committed or published.
-# Any branch push validates, builds and refreshes the PDF; only the repository's default branch is published.
+# Runs on every push to main and on manual dispatch (Actions tab → Run workflow).
+# A manual run from any branch other than the repository's default branch validates and builds but does not publish.
 on:
   push:
-  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -91,7 +91,6 @@ jobs:
 
       - name: Commit PDF to assets/resume/ on this branch
         id: commit
-        if: github.event_name != 'pull_request'
         run: bash build/ci-commit-pdf.sh
 
   # ── 2b ────────────────────────────────────────────────────────────────────
@@ -132,7 +131,7 @@ jobs:
   publish:
     name: 2c · Publish to GitHub Pages
     needs: site
-    if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
+    if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

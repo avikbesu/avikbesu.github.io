@@ -132,7 +132,7 @@ Design and accessibility rules (dark and light themes, WCAG AA contrast, keyboar
 ## Publishing
 
 ### Normal flow: GitHub Actions
-Push to `main`. The workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) runs:
+Push to `main`, or run it by hand from the *Actions* tab (*Run workflow*). The workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) runs:
 
 | Stage | What happens |
 |---|---|
@@ -143,7 +143,7 @@ Push to `main`. The workflow in [`.github/workflows/deploy.yml`](.github/workflo
 | 2d · Verify | Checks the live URL is up and serving this build |
 | 3 · Summary | Shows every stage and step (completed, skipped, failed) with failure messages on the run page |
 
-Pull requests run the same stages as a dry run: nothing is committed or published.
+The workflow runs only for pushes to `main` and manual runs; a manual run from another branch validates and builds but does not publish.
 
 **One-time GitHub setting:** *Settings → Pages → Build and deployment → Source: **GitHub Actions***.
 

@@ -91,23 +91,37 @@ const spySections = spyLinks
   .map((link) => document.querySelector(link.getAttribute("href")))
   .filter(Boolean);
 
-if ("IntersectionObserver" in window && spySections.length) {
-  const spy = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        spyLinks.forEach((link) => {
-          if (link.getAttribute("href") === `#${entry.target.id}`) {
-            link.setAttribute("aria-current", "true");
-          } else {
-            link.removeAttribute("aria-current");
-          }
-        });
+if (spySections.length) {
+  // Active section = the last one whose top has passed the highlight line (20% down the viewport).
+  // At the very bottom of the page the last section wins, because a short final section
+  // (Contact) can never scroll its top up to that line.
+  let frame = 0;
+
+  const updateSpy = () => {
+    frame = 0;
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    let current = atBottom ? spySections[spySections.length - 1] : null;
+    if (!current) {
+      spySections.forEach((section) => {
+        if (section.getBoundingClientRect().top <= window.innerHeight * 0.2) current = section;
       });
-    },
-    { rootMargin: "-20% 0px -70% 0px", threshold: 0 }
-  );
-  spySections.forEach((section) => spy.observe(section));
+    }
+    spyLinks.forEach((link) => {
+      if (current && link.getAttribute("href") === `#${current.id}`) {
+        link.setAttribute("aria-current", "true");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  };
+
+  const scheduleSpy = () => {
+    if (!frame) frame = requestAnimationFrame(updateSpy);
+  };
+
+  window.addEventListener("scroll", scheduleSpy, { passive: true });
+  window.addEventListener("resize", scheduleSpy);
+  updateSpy();
 }
 
 /* 4. Skills filter -------------------------------------------------------- */

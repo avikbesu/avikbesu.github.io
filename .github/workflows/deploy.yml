@@ -2,7 +2,8 @@ name: resume.yaml → PDF + website
 
 # 1. Validate resume.yaml
 # 2. In parallel:  a) render the résumé PDF and commit it to assets/resume/ on this branch
-#                  b) generate the website, then publish it to GitHub Pages (default branch only)
+#                  b) generate the website, publish it to GitHub Pages (default branch only),
+#                     then verify the live site is up and serving this build
 # 3. Summary of every stage (completed / skipped / failed + error message) on the run page
 #
 # Pull requests run the validation and both builds as a dry run: nothing is committed or published.
@@ -147,10 +148,37 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v5
 
+  # ── 2d ────────────────────────────────────────────────────────────────────
+  verify:
+    name: 2d · Verify live site
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      report: ${{ steps.check.outputs.report }}
+    steps:
+      - name: Check out verification script
+        uses: actions/checkout@v6
+        with:
+          sparse-checkout: build/ci-verify-site.mjs
+          sparse-checkout-cone-mode: false
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Wait for the live site and run health checks
+        id: check
+        run: node build/ci-verify-site.mjs
+        env:
+          SITE_URL: ${{ needs.publish.outputs.page_url }}
+          EXPECT_SHA: ${{ github.sha }}   # proves the new build (not a cached older one) is being served
+
   # ── 3 ─────────────────────────────────────────────────────────────────────
   summary:
     name: 3 · Summary
-    needs: [validate, pdf, site, publish]
+    needs: [validate, pdf, site, publish, verify]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5

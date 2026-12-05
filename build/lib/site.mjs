@@ -18,6 +18,9 @@ export const THEME_SCRIPT = `
     })();
   `;
 
+/** Commit this page was built from (set by GitHub Actions); lets the live-site check prove the new version is deployed. */
+const BUILD_ID = (process.env.GITHUB_SHA ?? "local").slice(0, 7);
+
 const sha256 = (text) => crypto.createHash("sha256").update(text).digest("base64");
 
 const CSP = (scriptHash) =>
@@ -191,7 +194,7 @@ export function renderSite(d, ver) {
   };
 
   return `<!doctype html>
-<!-- GENERATED from resume.yaml by build/build.mjs — do not edit; edit resume.yaml or the templates in build/lib. -->
+<!-- GENERATED from resume.yaml by build/build.mjs — do not edit; edit resume.yaml or the templates in build/lib. Build: ${BUILD_ID} -->
 <html lang="${esc(site.language ?? "en")}" data-theme="dark">
 <head>
   <meta charset="utf-8">

@@ -30,6 +30,13 @@ const STAGES = [
       ? `Publishes from the default branch (\`${env.DEFAULT_BRANCH}\`) only; this run is a preview build`
       : "Blocked: an earlier stage did not pass",
   },
+  {
+    key: "verify",
+    name: "2d · Verify live site",
+    skipNote: env.EVENT === "pull_request" || env.REF_NAME !== env.DEFAULT_BRANCH
+      ? "Runs only after publishing (this run is a preview build)"
+      : "Blocked: publishing did not complete",
+  },
 ];
 
 const ICON = { success: "✅", failure: "❌", skipped: "⏭️", cancelled: "🚫", timed_out: "⏱️" };
@@ -74,6 +81,8 @@ function outcome(stage, result) {
       return out.pdf_info ? `Site, PDF (${out.pdf_info}) and share images built` : "Site built";
     case "publish":
       return out.page_url ? `[${out.page_url}](${out.page_url})` : "Deployed";
+    case "verify":
+      return out.report || "Live site is up";
   }
 }
 
@@ -121,7 +130,7 @@ async function main() {
   const md = [
     `# ${headline}`,
     "",
-    `\`resume.yaml\` → validate → **PDF** ∥ **website** → publish · branch \`${env.REF_NAME}\` · commit \`${(env.SHA ?? "").slice(0, 7)}\` · [run #${env.RUN_NUMBER}](${runUrl})`,
+    `\`resume.yaml\` → validate → **PDF** ∥ **website** → publish → verify · branch \`${env.REF_NAME}\` · commit \`${(env.SHA ?? "").slice(0, 7)}\` · [run #${env.RUN_NUMBER}](${runUrl})`,
     "",
     `**${counts("success")}** completed · **${counts("skipped")}** skipped · **${counts("failure") + counts("timed_out")}** failed${counts("cancelled") ? ` · **${counts("cancelled")}** cancelled` : ""}`,
     "",

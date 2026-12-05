@@ -55,7 +55,7 @@ cd dist && python3 -m http.server 8000               # preview
 ```
 1 · Validate resume.yaml ──┬─► 2a · Résumé PDF ─ renders the PDF, commits assets/resume/<name>.pdf to the branch
    (parse + schema +      │
-    dry-run generators)   └─► 2b · Generate website ─► 2c · Publish to GitHub Pages (default branch only)
+    dry-run generators)   └─► 2b · Generate website ─► 2c · Publish to GitHub Pages ─► 2d · Verify live site
 
 3 · Summary (always runs) ─ stage table, step breakdown, failure messages → the run's Summary page
 ```
@@ -63,6 +63,7 @@ cd dist && python3 -m http.server 8000               # preview
 - **1 · Validate** runs `node build/build.mjs --validate`: parses the YAML, checks the schema, generates the HTML in memory and applies the forbidden-term guard. If it fails, 2a/2b/2c are skipped.
 - **2a · PDF** runs `--pdf-only`, uploads the PDF as the `resume-pdf` artifact and commits `assets/resume/*.pdf` to the branch the run is on (`[skip ci]`, bot author). The commit is skipped when the content is unchanged (Chromium's creation date / ID are ignored when comparing), so there is no commit per run. `build/ci-commit-pdf.sh` makes it race-safe (quick successive pushes start overlapping runs): it re-syncs to the branch tip when only `assets/resume/` moved, skips ("superseded") when newer source commits exist, and retries a rejected push up to 3 times. Needs `contents: write`; if `main` is branch-protected, allow `github-actions[bot]` to push or the step fails.
 - **2b · Website** runs the full build into `dist/` (it renders its own copy of the PDF, so the deployed site never depends on the commit from 2a) and uploads it as the Pages artifact. **2c** deploys it, only for `main`.
+- **2d · Verify live site** (`build/ci-verify-site.mjs`) runs after a successful publish. It retries for up to 5 minutes (Pages needs a moment to propagate) until the live URL answers 200, **serves this run's build** (each build stamps its commit SHA in an HTML comment), every local asset the page references loads, the résumé PDF is a real PDF, `robots.txt` / `sitemap.xml` are served and an unknown path returns the 404 page. Any failure fails the stage with the list of problems in the summary. Run it by hand: `SITE_URL=https://avikbesu.github.io/ node build/ci-verify-site.mjs`.
 - **3 · Summary** (`build/ci-summary.mjs`) reads this run's jobs/steps from the Actions API (`actions: read`, `checks: read`) and shows ✅ completed / ⏭️ skipped / ❌ failed per stage and step, plus the build's error message for failed stages (emitted as a `::error::` annotation by `build.mjs`). Job names in the workflow and the `STAGES` list in that script must stay in sync.
 - One-time repo setting: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 - Cache-busting: asset URLs carry `?v=<content hash>`; the CSP hash of the inline theme script is computed from the same string the page ships (`THEME_SCRIPT` in `build/lib/site.mjs`).

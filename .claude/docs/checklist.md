@@ -1,0 +1,24 @@
+# Pre-commit / Pre-publish Checklist
+
+## Every change
+- [ ] Uses design tokens only (no raw hex/px for colors, radii, spacing in components)
+- [ ] Works in **dark and light** themes (toggle, then hard-reload each)
+- [ ] Checked at **360px, 768px, 1280px**; no horizontal scroll
+- [ ] Keyboard-only: tab order sensible, focus ring always visible, Esc closes menus
+- [ ] No inline styles / handlers; no console errors; no unused CSS/JS added
+- [ ] Page is still readable with JavaScript disabled
+- [ ] No fabricated content; `TODO(content)` markers listed to the user
+- [ ] External links have `rel="noopener noreferrer"`
+
+## Before release
+- [ ] Lighthouse (mobile): Performance, Accessibility, Best Practices, SEO all ≥ 95
+- [ ] axe / WAVE: zero critical issues; contrast OK in both themes
+- [ ] W3C HTML validation passes
+- [ ] `title`, meta description, canonical, OG/Twitter tags, `og-image.png` present and correct
+- [ ] JSON-LD `Person` validates (Rich Results / schema.org validator)
+- [ ] `favicon.svg`, `apple-touch-icon.png`, `robots.txt`, `sitemap.xml`, `404.html`, `.nojekyll` present
+- [ ] Résumé PDF current, accessible filename, size reasonable (< 300 KB)
+- [ ] Reduced-motion tested (OS setting on) — nothing important depends on animation
+- [ ] Print preview (Ctrl/Cmd+P) looks like a clean résumé
+- [ ] All internal anchors resolve; nav labels == section ids
+- [ ] Live URL verified after deploy; social share preview checked

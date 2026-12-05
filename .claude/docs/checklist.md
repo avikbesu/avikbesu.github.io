@@ -17,8 +17,9 @@
 - [ ] W3C HTML validation passes
 - [ ] `title`, meta description, canonical, OG/Twitter tags, `og-image.png` present and correct
 - [ ] JSON-LD `Person` validates (Rich Results / schema.org validator)
-- [ ] `favicon.svg`, `apple-touch-icon.png`, `robots.txt`, `sitemap.xml`, `404.html`, `.nojekyll` present
-- [ ] Résumé PDF current, accessible filename, size reasonable (< 300 KB)
+- [ ] `node build/build.mjs` succeeds locally (PDF ≤ `max_pages`, no forbidden terms); `dist/` contains `favicon.svg`, `apple-touch-icon.png`, `robots.txt`, `sitemap.xml`, `404.html`, `.nojekyll`
+- [ ] `node build/build.mjs --validate` passes; the GitHub Actions run is green (read its Summary page); Pages source is set to **GitHub Actions**
+- [ ] Résumé PDF regenerated from `resume.yaml` (never hand-edited), accessible filename, size reasonable (< 300 KB)
 - [ ] Reduced-motion tested (OS setting on) — nothing important depends on animation
 - [ ] Print preview (Ctrl/Cmd+P) looks like a clean résumé
 - [ ] All internal anchors resolve; nav labels == section ids

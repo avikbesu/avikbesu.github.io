@@ -1,0 +1,291 @@
+# ============================================================================
+#  resume.yaml — the single source of truth for the website AND the résumé PDF.
+#  Edit this file, push, and GitHub Actions rebuilds and republishes both.
+#
+#  Conventions
+#   • **double asterisks** = emphasis (bold on the website, plain in the PDF)
+#   • any string can be a per-target value:  { site: "…", pdf: "…" }
+#   • bullets / tags / summary paragraphs can be  { text: "…", only: site|pdf }
+#   • person.phone is printed in the PDF header only; the build blocks it from the website
+# ============================================================================
+
+site:
+  url: https://avikbesu.github.io/
+  language: en
+  description: >-
+    Senior Data & AI-Powered Software Engineer with 14+ years building distributed data
+    platforms on Spark, Airflow, Kubernetes and AWS: Medallion data lakes, low-code
+    frameworks, streaming pipelines and backend services.
+  share_description: >-
+    14+ years building distributed data platforms on Spark, Airflow, Kubernetes and AWS:
+    Medallion data lakes, low-code frameworks, streaming pipelines and backend services.
+  share_tags: [Spark, Airflow, Kubernetes, AWS, Scala, Golang]   # chips on the social-share image
+
+person:
+  name: Avik Mandal
+  initials: AM
+  headline: Senior Data & AI-Powered Software Engineer
+  keywords: [Distributed Data Systems, AWS]        # hero eyebrow "A · B", PDF header "A | B"
+  email: avik.burdwan@gmail.com
+  phone: "+91 98860 30416"      # PDF header ONLY — the build fails if these digits reach the website
+  linkedin: linkedin.com/in/avikmandal
+  github: github.com/avikbesu
+  knows_about:
+    [Distributed Data Systems, Apache Spark, Apache Airflow, Kubernetes, AWS, Scala, Golang, Kotlin, Kafka, Cassandra]
+
+resume:
+  filename: avik-mandal-de-ai-se.pdf
+  max_pages: 2                                       # the build fails if the PDF grows past this
+
+# Build fails if any of these appear in the generated site or PDF (case-insensitive).
+# Entries made only of letters/digits match whole words. Add anything that must never be published.
+forbidden_terms:
+  - Bizzdesign
+  - NxtGen
+  - Service Domain Portal
+  - SDP
+  - Audax
+
+summary:
+  - only: site
+    text: >-
+      Senior data and platform engineer with **14+ years of experience** designing and delivering
+      distributed data platforms, cloud-native services, and large-scale data systems in financial
+      services. Deep expertise in **Apache Spark, Airflow, Scala, Kotlin, Golang, AWS, Kubernetes,
+      Kafka, and Cassandra**, spanning batch and streaming processing, orchestration, backend
+      services, and platform engineering.
+  - only: pdf
+    text: >-
+      Senior Data & AI-Powered Software Engineer with 14+ years of experience designing and
+      delivering distributed data platforms, cloud-native services, and large-scale data systems in
+      financial services. Deep expertise in Apache Spark, Airflow, Scala, Kotlin, Golang, AWS,
+      Kubernetes, Kafka, and Cassandra, spanning batch and streaming processing, orchestration,
+      backend services, and platform engineering.
+  - only: site
+    text: >-
+      I build reusable frameworks and low-code abstractions that simplify complex engineering
+      workflows, accelerate delivery, and improve reliability, performance, and cost efficiency.
+  - only: pdf
+    text: >-
+      Proven record of building reusable frameworks and low-code abstractions that simplify complex
+      engineering workflows, accelerate delivery, and improve reliability, performance, and cost
+      efficiency.
+
+highlights:                                         # site only
+  - { value: "14+", label: Years building data platforms }
+  - { value: "~500K", label: User records processed daily for data-driven rewards }
+  - { value: "20–35%", label: Cost efficiency gained per vendor workload }
+  - { value: "< 1 min", label: From trigger to customer alert in a streaming system }
+
+sections:                                           # site only
+  focus:
+    eyebrow: Core expertise
+    title: What I build
+    subtitle: Four areas where I deliver the most value for data and platform teams.
+  experience:
+    eyebrow: Track record
+    title: Experience
+    subtitle: From Hadoop and Hive ETL to Spark-on-Kubernetes and Airflow 3 — over a decade of data platforms in banking and lending.
+  skills:
+    eyebrow: Toolbox
+    title: Skills & technology
+    subtitle: Tools I use day to day, grouped by where they sit in the stack.
+  projects:
+    eyebrow: Selected work
+    title: Projects
+    subtitle: Platforms and frameworks I designed and delivered, described at pattern level.
+  credentials:
+    eyebrow: Learning
+    title: Certifications & education
+  contact:
+    eyebrow: Say hello
+    title: Let’s connect
+    subtitle: Open to conversations about distributed data platforms and platform engineering.
+
+focus:                                              # site only; icon = id in assets/icons/sprite.svg
+  - icon: database
+    title: Distributed Data Platforms
+    text: Medallion-architecture data lakes, batch and streaming pipelines on Spark, Kafka and Cassandra, built for scale in financial services.
+  - icon: cloud
+    title: Orchestration & Low-Code Frameworks
+    text: YAML-driven Airflow and Spark frameworks that let engineers ship production pipelines without deep expertise in the engines underneath.
+  - icon: code
+    title: Backend & Platform Engineering
+    text: Golang tooling and Kotlin APIs on AWS-hosted Kubernetes, with GitHub Actions CI/CD and outcome-focused observability.
+  - icon: shield
+    title: AI-Powered Engineering
+    text: Claude applied across development, testing, debugging, documentation and refactoring to raise delivery speed and software quality.
+
+experience:
+  - role: Senior Data Engineer
+    org:
+      site: Commonwealth Bank of Australia · Enterprise Service Domain Platform
+      pdf: Commonwealth Bank of Australia
+    start: 2024-12
+    end: present
+    bullets:
+      - "Engineer data and backend capabilities, **orchestrating Golang workloads on AWS-hosted Kubernetes clusters with Apache Airflow 3** and contributing to Kotlin-based backend services."
+      - "Designed and built a **YAML-driven Airflow DAG generation framework** that creates workflows dynamically at runtime, enabling engineers to deliver pipelines without deep knowledge of Airflow internals."
+      - "Develop **Golang CLI tooling** that integrates with enterprise systems, including Jira, the enterprise architecture repository, and the enterprise data catalog, to automate data ingestion, loading, cleansing, transformation, and data-lake preparation."
+      - only: site
+        text: "Use **Amazon Aurora** as the relational database for platform data, **Amazon Athena** to query and fetch source-system data, and **Apache Iceberg** to build the data lakehouse."
+      - "Developed an **event-driven streaming pipeline using Flink and Kafka** to process transaction data."
+      - "Develop and own **Kotlin backend APIs using Spring Boot**, applying maintainable service-design practices that improve reliability across the platform service layer."
+      - "Apply **AI-powered software engineering with Claude** across development, testing, debugging, documentation, and refactoring to improve delivery speed and code quality."
+      - "Drive platform **observability around business and service outcomes**, providing actionable operational visibility beyond infrastructure-level metrics."
+      - "Build and maintain **GitHub Actions CI/CD** pipelines that automate build, testing, and container-image packaging."
+    tech:
+      - Golang
+      - Kotlin
+      - Spring Boot
+      - Python
+      - { name: Shell Scripting, only: pdf }
+      - Airflow 3
+      - AWS
+      - { name: S3, only: pdf }
+      - Aurora
+      - Athena
+      - Iceberg
+      - { name: PostgreSQL, only: pdf }
+      - Flink
+      - Kafka
+      - DuckDB
+      - Kubernetes
+      - Docker
+      - GitHub Actions
+      - Vault
+      - Claude
+      - MCP
+
+  - role:
+      site: Senior Data Engineer
+      pdf: Senior Data Engineer – SC Nexus, Banking-as-a-Service
+    org:
+      site: Standard Chartered GBS · SC Nexus, Banking-as-a-Service data platform
+      pdf: Standard Chartered GBS
+    start: 2021-11
+    end: 2024-12
+    bullets:
+      - "Designed and evolved a **Medallion Architecture data lake** spanning multiple business domains for the Nexus Banking-as-a-Service platform."
+      - "Architected and delivered a scalable **regulatory and financial reporting solution across 2 markets**."
+      - "Designed a **low-code data engineering framework** using YAML, Spark, Scala, and Airflow, enabling engineers without Spark expertise to build production Spark workloads and Airflow DAGs."
+      - "Built reusable data microservices for configuration and secrets management, and partnered with source teams, analysts, and product owners to deliver reliable, quality-assured distributed data pipelines."
+      - "Implemented secure SFTP/MFT and cloud data-transfer patterns, and optimized Spark workloads and Cassandra data models to **reduce batch runtimes and AWS infrastructure costs**."
+      - "Established data security, privacy, and CI/CD practices across production and non-production Kubernetes environments, **processing ~500K user records daily** to power data-driven rewards."
+      - "Mentored junior data engineers in distributed processing, platform tooling, engineering practices, and production support."
+    tech: [Spark on Kubernetes, Scala, Airflow, Cassandra, PostgreSQL, Delta Lake, AWS S3, Solace, CI/CD]
+
+  - role: Senior Software Engineer
+    org:
+      site: Maveric Systems · contractor at Standard Chartered GBS
+      pdf: Maveric Systems – Contractor at Standard Chartered GBS
+    start: 2020-03
+    end: 2021-11
+    bullets:
+      - "Engineered foundational components of the SC Nexus data engineering platform, building **scalable Spark-on-Kubernetes pipelines** to ingest, transform, and load data into the enterprise data lake."
+      - "Developed distributed data-processing workflows with Scala, Apache Spark, Airflow, Cassandra, PostgreSQL, and AWS S3, enabling reliable orchestration and persistence across the Nexus platform."
+      - "Implemented secure SFTP and MFT integrations for bidirectional cloud-to-on-premises data movement across enterprise systems."
+      - "Contributed reusable data-engineering capabilities and platform patterns that became part of the foundation of the broader Nexus Banking-as-a-Service data platform."
+    tech: [Spark on Kubernetes, Scala, Airflow, Cassandra, PostgreSQL, AWS S3]
+
+  - role: Senior Technical Consultant
+    org: Iris Software
+    start: 2019-10
+    end: 2020-03
+    bullets:
+      - "Built **real-time stock-market data pipelines** with Spark Streaming and Kafka for low-latency event processing."
+      - "Developed a rule-based streaming alerting system that **notified customers through their preferred channel within one minute** of a triggered rule."
+
+  - role: Big Data Engineer
+    org:
+      site: Infosys · contractor at Stater, a mortgage-as-a-service provider
+      pdf: Infosys – Contractor at Stater, Mortgage-as-a-Service
+    start: 2018-01
+    end: 2019-10
+    bullets:
+      - "Designed batch and real-time lending pipelines using Spark, HDFS, and Hive, with raw, cleansed, and curated data layers and source-data quality controls."
+      - "Applied distributed-processing and Hive optimization practices across vendor workloads, **achieving cost-efficiency gains of 20–35% per vendor**."
+
+  - role: ETL / Big Data Developer
+    org: Infosys
+    start: 2012-10
+    end: 2017-12
+    bullets:
+      - "Built enterprise ETL and data-warehousing pipelines using Ab Initio, Hadoop, Hive, Oracle, and shell scripting."
+      - "Supported the **migration of a core banking solution** from a legacy platform to a big-data environment and optimized Hive query performance for analytical workloads."
+
+skill_filters:                                      # site only: buttons above the skills grid
+  - { id: languages, label: Languages }
+  - { id: data, label: Data & streaming }
+  - { id: platform, label: Cloud & platform }
+  - { id: tooling, label: "Observability, AI & tooling" }
+
+skills:
+  - title: Programming & Frameworks
+    filter: languages
+    items: [Scala, Golang, Kotlin, Python, Java, Shell Scripting, Spring Boot]
+  - title: Data Engineering
+    filter: data
+    items: [Apache Spark, Spark SQL, Spark Streaming, Flink, Hadoop, Hive, Trino, Iceberg, Fluss]
+  - title: Orchestration
+    filter: platform
+    items: [Airflow 3, Oozie]
+  - title: Cloud & Platform
+    filter: platform
+    items: [AWS, Kubernetes, Docker, GitHub Actions, S3, Athena, Vault, HDFS]
+  - title: Data Stores & Messaging
+    filter: data
+    items: [Cassandra, Amazon Aurora, PostgreSQL, Oracle, DuckDB, Kafka, Solace]
+  - title: AI Tools
+    filter: tooling
+    items: [Claude, MCP]
+  - title: Observability & Analytics
+    filter: tooling
+    items: [Observe, Superset, Kibana]
+  - title: Collaboration
+    filter: tooling
+    items: [Git, Jira, Confluence, Agile]
+
+projects:                                           # site only
+  - type: Orchestration framework
+    badge: DAGs at runtime
+    title: YAML-Driven Airflow DAG Generator
+    text: Framework that generates Airflow workflows dynamically from YAML, so engineers deliver pipelines without needing deep knowledge of Airflow internals.
+    tags: [Airflow 3, YAML, Kubernetes, AWS]
+  - type: Low-code framework
+    badge: No Spark expertise needed
+    title: Low-Code Spark Data Engineering Framework
+    text: YAML-configured framework on Spark, Scala and Airflow that lets engineers create production Spark workloads and DAGs without writing Spark code.
+    tags: [Spark, Scala, Airflow, YAML]
+  - type: Data lake
+    badge: Multi-domain
+    title: Medallion Data Lake for Nexus Banking-as-a-Service
+    text: Medallion-architecture data lake spanning multiple business domains of the Nexus platform, with reusable configuration and secrets microservices and quality-assured pipelines.
+    tags: [Spark on Kubernetes, Delta Lake, AWS S3, Cassandra]
+  - type: Reporting platform
+    badge: 2 markets
+    title: Regulatory & Financial Reporting Solution
+    text: Scalable regulatory and financial reporting solution architected and delivered across two markets on the Nexus data platform.
+    tags: [Spark, Scala, Airflow, PostgreSQL]
+  - type: Developer tooling
+    badge: Automated data prep
+    title: Enterprise Integration CLI
+    text: Golang command-line tooling that integrates with Jira, the enterprise architecture repository and the data catalog to automate ingestion, cleansing, transformation and data-lake preparation.
+    tags: [Golang, CLI, Jira, Airflow 3]
+  - type: Streaming
+    badge: "< 1 min alerts"
+    title: Real-Time Rule-Based Alerting
+    text: Spark Streaming and Kafka pipeline over live stock-market data that notifies customers on their preferred channel within a minute of a rule firing.
+    tags: [Spark Streaming, Kafka]
+
+certifications:
+  - { name: AWS Certified AI Practitioner, year: 2025 }
+  - { name: "Astronomer: DAG Authoring for Apache Airflow 3", year: 2025 }
+  - { name: Microsoft Azure Data Fundamentals (DP-900) }
+  - { name: MongoDB M101P }
+
+education:
+  - degree: Bachelor of Engineering in Information Technology
+    school: Indian Institute of Engineering Science and Technology, Shibpur (Kolkata)
+    start: 2008
+    end: 2012

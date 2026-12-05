@@ -1,6 +1,6 @@
 # Content Guidelines
 
-Content comes from the site owner. **Never invent** employers, titles, dates, metrics, certifications, links or quotes. If something is missing, insert `<!-- TODO(content): … -->` (and a visible neutral placeholder only in local drafts) and ask.
+Content comes from the site owner and lives in **`resume.yaml`** (see `build-pipeline.md`; the site and PDF are generated from it). **Never invent** employers, titles, dates, metrics, certifications, links or quotes. If something is missing, insert `<!-- TODO(content): … -->` (and a visible neutral placeholder only in local drafts) and ask.
 
 ## Naming: internal system names
 Résumé material often contains employer-internal project, platform, tool and codename labels. **Default: don't publish them** — replace each with a short descriptive phrase that says what it is:
@@ -49,4 +49,4 @@ Preferred channel first. One-line expectation ("I reply within 2 business days")
 - Page title ≤ 60 chars, meta description 120–160 chars.
 
 ## Privacy
-Leave out home address, date of birth, phone number (unless asked), and employer-confidential details.
+Leave out home address, date of birth, phone number (exception: the owner asked for it in the PDF header only, via `person.phone`), and employer-confidential details.

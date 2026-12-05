@@ -1,15 +1,14 @@
 # Site Structure
 
-## Target file layout (GitHub Pages, no build)
+## File layout
+
+Source (committed):
 
 ```
 /
-├── index.html                 # the whole single-page portfolio
-├── 404.html                   # branded not-found page
-├── robots.txt
-├── sitemap.xml
-├── site.webmanifest           # optional
-├── favicon.svg  favicon.ico  apple-touch-icon.png
+├── resume.yaml                # single source of content → site + PDF
+├── build/                     # generators (Node): build.mjs, lib/{load,site,pdf,images,text}.mjs
+├── .github/workflows/deploy.yml
 ├── css/
 │   ├── tokens.css             # design tokens + both themes (ONLY place for raw values)
 │   ├── base.css               # reset, typography, element defaults, focus ring, print-agnostic basics
@@ -18,16 +17,15 @@
 │   └── print.css              # @media print (loaded with media="print")
 ├── js/
 │   └── main.js                # deferred ES module: theme toggle, nav, scroll-spy, filters, copy
-#   (theme-init is an INLINE <script> in each page <head>; keep it identical in index.html and 404.html —
-#    its sha256 is whitelisted in the CSP meta tag, so re-hash whenever it changes)
+#   (theme-init is an INLINE <script> in each page <head>, defined once as THEME_SCRIPT in build/lib/site.mjs;
+#    the build computes its sha256 for the CSP meta tag automatically)
 ├── assets/
 │   ├── fonts/                 # self-hosted WOFF2
-│   ├── img/                   # og-image.png (1200×630), project screenshots (AVIF/WebP + fallback)
-│   ├── icons/sprite.svg
-│   └── resume/avik-mandal-de-ai-se.pdf   # generated — see docs/resume-pdf.md
-├── projects/<slug>/index.html # only if a project deserves a case study
+│   └── icons/sprite.svg
 └── .claude/                   # this documentation
 ```
+
+Generated into `dist/` (git-ignored; see `build-pipeline.md`): `index.html`, `404.html`, `robots.txt`, `sitemap.xml`, `favicon.svg`, `apple-touch-icon.png`, `.nojekyll`, `assets/img/og-image.png` (1200×630), `assets/resume/avik-mandal-de-ai-se.pdf`.
 
 Start simpler if wanted (one `style.css` + one `script.js`), but keep the **internal section order** of the CSS the same so splitting later is mechanical.
 

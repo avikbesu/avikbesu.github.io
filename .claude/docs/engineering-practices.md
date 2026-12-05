@@ -65,8 +65,8 @@ Every page `<head>` includes:
 - Never commit secrets or personal documents beyond the intended résumé.
 
 ## Deployment (GitHub Pages)
-- Repo `avikbesu/avikbesu.github.io` serves from `main` / root (Settings → Pages). No Jekyll needed: add an empty `.nojekyll` file.
-- Develop on the session branch; merge to `main` by PR when the user decides.
+- Deployed by GitHub Actions (`.github/workflows/deploy.yml`): Settings → Pages → Source **GitHub Actions**. The build writes `.nojekyll` into `dist/`. See `build-pipeline.md`.
+- Develop on the session branch; merge to `main` when the user decides (PR only if asked).
 - After deploy: check the live URL, run Lighthouse, test share preview (LinkedIn Post Inspector / Open Graph debugger), confirm `robots.txt`, `sitemap.xml`, 404 page.
 
 ## Code quality

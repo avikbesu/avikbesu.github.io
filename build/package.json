@@ -1,0 +1,15 @@
+{
+  "name": "portfolio-build",
+  "private": true,
+  "type": "module",
+  "description": "Generates the portfolio site, résumé PDF and share images from ../resume.yaml",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:fast": "node build.mjs --no-render"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "js-yaml": "4.1.0",
+    "playwright": "1.63.0"
+  }
+}

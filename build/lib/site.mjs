@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { esc, inline, month, url } from "./text.mjs";
+import { esc, inline, LEVELS, month, url } from "./text.mjs";
 import { pick, visible } from "./load.mjs";
 
 // Runs before first paint: sets the theme without a flash and flags that JS is available.
@@ -36,6 +36,37 @@ const external = (href, label, iconId) =>
 
 const tags = (items, cls = "tags", attrs = "") =>
   `<ul class="${cls}"${attrs}>${items.map((t) => `<li class="tag">${esc(t)}</li>`).join("")}</ul>`;
+
+/** Skill list with a level meter per row; the level is also spelled out, so it never relies on the dots alone. */
+function skillLevels(skills = []) {
+  if (!skills.length) return "";
+  const rows = skills
+    .map((s) => {
+      const { label, dots } = LEVELS[s.level];
+      const meter = Array.from({ length: 3 }, (_, i) => `<i${i < dots ? ' class="is-on"' : ""}></i>`).join("");
+      return `<li class="skill-level"><span class="skill-level__name">${esc(s.name)}</span><span class="skill-level__label">${label}</span><span class="skill-level__meter" aria-hidden="true">${meter}</span></li>`;
+    })
+    .join("\n              ");
+  return `<ul class="skill-levels" aria-label="Skills and depth of use">
+              ${rows}
+            </ul>`;
+}
+
+/** Optional hero metrics: nothing is rendered while `highlights` is empty or missing in resume.yaml. */
+function renderMetrics(highlights = []) {
+  if (!highlights.length) return "";
+  const items = highlights
+    .map(
+      (h) => `<li class="metric">
+              <p class="metric__value">${esc(h.value)}</p>
+              <p class="metric__label">${esc(h.label)}</p>
+            </li>`
+    )
+    .join("\n            ");
+  return `          <ul class="metrics" aria-label="Highlights">
+            ${items}
+          </ul>`;
+}
 
 function sectionHeader(s, id) {
   return `<header class="section__header">
@@ -107,37 +138,36 @@ function renderProject(p) {
           </article>`;
 }
 
+/** One tracker for certifications and education, newest first; undated entries go last. */
 function renderCredentials(d) {
-  const certs = d.certifications
+  const items = [
+    ...d.certifications.map((c) => ({ type: "Certification", title: c.name, meta: c.issuer ?? "", year: c.year })),
+    ...d.education.map((e) => ({
+      type: "Education",
+      title: e.degree,
+      meta: `${e.school} · ${e.start} – ${e.end}`,
+      year: e.end,
+    })),
+  ].sort((x, y) => (y.year ?? -1) - (x.year ?? -1));
+
+  const rows = items
     .map(
-      (c) =>
-        `<li class="entry"><span class="entry__title">${esc(c.name)}</span>${
-          c.year ? `<time class="entry__meta" datetime="${c.year}">${c.year}</time>` : ""
-        }</li>`
+      (i) => `<li class="tracker__item">
+            ${
+              i.year
+                ? `<time class="tracker__year" datetime="${i.year}">${i.year}</time>`
+                : `<span class="tracker__year"><span aria-hidden="true">&mdash;</span><span class="sr-only">Year not stated</span></span>`
+            }
+            <div class="tracker__body">
+              <h3 class="tracker__title">${esc(i.title)}</h3>${i.meta ? `\n              <p class="tracker__meta">${esc(i.meta)}</p>` : ""}
+            </div>
+            <span class="badge${i.type === "Education" ? " badge--muted" : ""}">${i.type}</span>
+          </li>`
     )
-    .join("\n              ");
-  const edu = d.education
-    .map(
-      (e) => `<li class="entry">
-                <span class="entry__title">${esc(e.degree)}<br><span class="card__text">${esc(e.school)}</span></span>
-                <span class="entry__meta"><time datetime="${e.start}">${e.start}</time> &ndash; <time datetime="${e.end}">${e.end}</time></span>
-              </li>`
-    )
-    .join("\n              ");
-  return `<div class="grid grid--wide">
-          <article class="card" data-reveal>
-            <h3 class="card__title">Certifications</h3>
-            <ul class="stack">
-              ${certs}
-            </ul>
-          </article>
-          <article class="card" data-reveal>
-            <h3 class="card__title">Education</h3>
-            <ul class="stack">
-              ${edu}
-            </ul>
-          </article>
-        </div>`;
+    .join("\n          ");
+  return `<ol class="tracker" data-reveal aria-label="Certifications and education, newest first">
+          ${rows}
+        </ol>`;
 }
 
 /**
@@ -266,16 +296,7 @@ export function renderSite(d, ver) {
             ${external(p.linkedin, p.linkedin, "linkedin")}
           </div>
 
-          <ul class="metrics" aria-label="Highlights">
-            ${d.highlights
-              .map(
-                (h) => `<li class="metric">
-              <p class="metric__value">${esc(h.value)}</p>
-              <p class="metric__label">${esc(h.label)}</p>
-            </li>`
-              )
-              .join("\n            ")}
-          </ul>
+${renderMetrics(d.highlights)}
         </div>
       </div>
     </section>
@@ -285,13 +306,14 @@ export function renderSite(d, ver) {
       <div class="container">
         ${sectionHeader(s.focus, "focus")}
 
-        <div class="grid">
+        <div class="grid grid--focus">
           ${d.focus
             .map(
               (f) => `<article class="card" data-reveal>
             <div class="card__icon" aria-hidden="true">${icon(f.icon, "icon icon--lg")}</div>
             <h3 class="card__title">${esc(f.title)}</h3>
             <p class="card__text">${esc(f.text)}</p>
+            ${skillLevels(f.skills)}
           </article>`
             )
             .join("\n          ")}
@@ -344,28 +366,34 @@ export function renderSite(d, ver) {
       <div class="container">
         ${sectionHeader(s.contact, "contact")}
 
-        <div class="contact" data-reveal>
-          <ul class="contact__list">
-            <li class="contact__row">
-              <span class="contact__label">Email</span>
-              <a class="link-inline" href="mailto:${esc(p.email)}">
-                ${icon("mail")}
-                ${esc(p.email)}
-              </a>
-              <button class="icon-btn contact__copy js-only" type="button" data-copy="${esc(p.email)}" aria-label="Copy email address">
-                ${icon("copy")}
-              </button>
-            </li>
-            <li class="contact__row">
-              <span class="contact__label">LinkedIn</span>
-              ${external(p.linkedin, p.linkedin, "linkedin")}
-            </li>
-            <li class="contact__row">
-              <span class="contact__label">GitHub</span>
-              ${external(p.github, p.github, "github")}
-            </li>
-          </ul>
-        </div>
+        <ul class="contact-grid">
+          <li class="card contact-card" data-reveal>
+            <div class="card__icon" aria-hidden="true">${icon("mail", "icon icon--lg")}</div>
+            <div class="contact-card__body">
+              <h3 class="contact-card__label"><a class="contact-card__link" href="mailto:${esc(p.email)}">Email</a></h3>
+              <p class="contact-card__value">${esc(p.email)}</p>
+            </div>
+            <button class="icon-btn contact-card__action js-only" type="button" data-copy="${esc(p.email)}" aria-label="Copy email address">
+              ${icon("copy")}
+            </button>
+          </li>
+          <li class="card contact-card" data-reveal>
+            <div class="card__icon" aria-hidden="true">${icon("linkedin", "icon icon--lg")}</div>
+            <div class="contact-card__body">
+              <h3 class="contact-card__label"><a class="contact-card__link" href="${esc(url(p.linkedin))}" target="_blank" rel="noopener noreferrer">LinkedIn${NEW_TAB}</a></h3>
+              <p class="contact-card__value">${esc(p.linkedin)}</p>
+            </div>
+            <span class="contact-card__go" aria-hidden="true">${icon("arrow-right")}</span>
+          </li>
+          <li class="card contact-card" data-reveal>
+            <div class="card__icon" aria-hidden="true">${icon("github", "icon icon--lg")}</div>
+            <div class="contact-card__body">
+              <h3 class="contact-card__label"><a class="contact-card__link" href="${esc(url(p.github))}" target="_blank" rel="noopener noreferrer">GitHub${NEW_TAB}</a></h3>
+              <p class="contact-card__value">${esc(p.github)}</p>
+            </div>
+            <span class="contact-card__go" aria-hidden="true">${icon("arrow-right")}</span>
+          </li>
+        </ul>
       </div>
     </section>
   </main>

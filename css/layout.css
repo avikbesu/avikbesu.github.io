@@ -196,11 +196,13 @@
 
 .hero__bio {
   margin-top: var(--space-6);
-  max-width: 48rem;
   font-size: var(--text-lg);
   color: var(--color-fg-muted);
+  text-wrap: pretty;
 }
 
+/* Bio lines use the full width of the hero box (no empty right-hand gap).
+   The second line is a supporting tagline: one size down so it stays on a single line on desktop. */
 .hero__bio + .hero__bio {
   margin-top: var(--space-3);
   font-size: var(--text-base);
@@ -236,6 +238,38 @@
   gap: var(--space-5);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
   align-items: stretch;
+}
+
+/* "What I build": one row of four on wide screens, 2 x 2 on tablets, stacked on phones */
+.grid--focus {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 40rem) {
+  .grid--focus {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .grid--focus {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Icon, title, text and skill list sit on the same lines across every card */
+@supports (grid-template-rows: subgrid) {
+  .grid--focus > .card {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: var(--space-3);
+    align-content: start;
+  }
+
+  .grid--focus > .card > .card__icon {
+    justify-self: start;
+  }
 }
 
 .grid--wide {

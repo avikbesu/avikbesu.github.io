@@ -13,7 +13,7 @@ site:
   url: https://avikbesu.github.io/
   language: en
   description: >-
-    Senior Data & AI-Powered Software Engineer with 14+ years building distributed data
+    Senior Data & AI-Powered Engineer with 14+ years building distributed data
     platforms on Spark, Airflow, Kubernetes and AWS: Medallion data lakes, low-code
     frameworks, streaming pipelines and backend services.
   share_description: >-
@@ -24,7 +24,7 @@ site:
 person:
   name: Avik Mandal
   initials: AM
-  headline: Senior Data & AI-Powered Software Engineer
+  headline: Senior Data & AI-Powered Engineer
   keywords: [Distributed Data Systems, AWS]        # hero eyebrow "A · B", PDF header "A | B"
   email: avik.burdwan@gmail.com
   phone: "+91 98860 30416"      # PDF header ONLY — the build fails if these digits reach the website
@@ -49,39 +49,39 @@ forbidden_terms:
 summary:
   - only: site
     text: >-
-      Senior data and platform engineer with **14+ years of experience** designing and delivering
-      distributed data platforms, cloud-native services, and large-scale data systems in financial
-      services. Deep expertise in **Apache Spark, Airflow, Scala, Kotlin, Golang, AWS, Kubernetes,
-      Kafka, and Cassandra**, spanning batch and streaming processing, orchestration, backend
-      services, and platform engineering.
+      Senior data and platform engineer with **14+ years** building distributed data platforms and
+      cloud-native services in financial services. Deep expertise in **Spark, Airflow, Scala, Kotlin,
+      Golang, AWS, Kubernetes, Kafka and Cassandra**.
   - only: pdf
     text: >-
-      Senior Data & AI-Powered Software Engineer with 14+ years of experience designing and
+      Senior Data & AI-Powered Engineer with 14+ years of experience designing and
       delivering distributed data platforms, cloud-native services, and large-scale data systems in
       financial services. Deep expertise in Apache Spark, Airflow, Scala, Kotlin, Golang, AWS,
       Kubernetes, Kafka, and Cassandra, spanning batch and streaming processing, orchestration,
       backend services, and platform engineering.
   - only: site
     text: >-
-      I build reusable frameworks and low-code abstractions that simplify complex engineering
-      workflows, accelerate delivery, and improve reliability, performance, and cost efficiency.
+      I build reusable, low-code frameworks that speed up delivery and improve reliability,
+      performance, and cost efficiency.
   - only: pdf
     text: >-
       Proven record of building reusable frameworks and low-code abstractions that simplify complex
       engineering workflows, accelerate delivery, and improve reliability, performance, and cost
       efficiency.
 
-highlights:                                         # site only
-  - { value: "14+", label: Years building data platforms }
-  - { value: "~500K", label: User records processed daily for data-driven rewards }
-  - { value: "20–35%", label: Cost efficiency gained per vendor workload }
-  - { value: "< 1 min", label: From trigger to customer alert in a streaming system }
+# Hero metrics (site only) are OPTIONAL: leave the list empty and the metrics row is not rendered.
+# Add entries as { value, label } to show them (2-4 look best). Facts already in the résumé you could use:
+highlights: []
+  # - { value: "~500K", label: User records processed daily for data-driven rewards }
+  # - { value: "20–35%", label: Cost efficiency gained per vendor workload }
+  # - { value: "< 1 min", label: From trigger to customer alert in a streaming system }
+  # - { value: "2", label: Markets served by the regulatory and financial reporting solution }
 
 sections:                                           # site only
   focus:
     eyebrow: Core expertise
     title: What I build
-    subtitle: Four areas where I deliver the most value for data and platform teams.
+    subtitle: Four areas where I deliver the most value. Dots show how deeply I use each skill.
   experience:
     eyebrow: Track record
     title: Experience
@@ -96,25 +96,45 @@ sections:                                           # site only
     subtitle: Platforms and frameworks I designed and delivered, described at pattern level.
   credentials:
     eyebrow: Learning
-    title: Certifications & education
+    title: Certifications & Education
+    subtitle: One timeline of certifications and formal education, most recent first.
   contact:
     eyebrow: Say hello
     title: Let’s connect
     subtitle: Open to conversations about distributed data platforms and platform engineering.
 
 focus:                                              # site only; icon = id in assets/icons/sprite.svg
+  # skills[].level is one of: expert | advanced | proficient (shown as 3 / 2 / 1 dots). Self-assessed: adjust freely.
   - icon: database
     title: Distributed Data Platforms
-    text: Medallion-architecture data lakes, batch and streaming pipelines on Spark, Kafka and Cassandra, built for scale in financial services.
+    text: Medallion data lakes and batch and streaming pipelines for financial services.
+    skills:
+      - { name: Spark, level: expert }
+      - { name: Kafka, level: advanced }
+      - { name: Cassandra, level: advanced }
+      - { name: Flink, level: proficient }
   - icon: cloud
-    title: Orchestration & Low-Code Frameworks
-    text: YAML-driven Airflow and Spark frameworks that let engineers ship production pipelines without deep expertise in the engines underneath.
+    title: Orchestration & Low‑Code Frameworks   # non-breaking hyphen (U+2011) keeps "Low-Code" on one line
+    text: YAML-driven Airflow and Spark frameworks that let engineers ship pipelines without engine expertise.
+    skills:
+      - { name: Airflow 3, level: expert }
+      - { name: Scala, level: advanced }
+      - { name: Python, level: proficient }
   - icon: code
     title: Backend & Platform Engineering
-    text: Golang tooling and Kotlin APIs on AWS-hosted Kubernetes, with GitHub Actions CI/CD and outcome-focused observability.
+    text: Golang tooling and Kotlin APIs on AWS-hosted Kubernetes, with CI/CD and outcome-focused observability.
+    skills:
+      - { name: Golang, level: advanced }
+      - { name: Kotlin, level: advanced }
+      - { name: Kubernetes, level: advanced }
+      - { name: AWS, level: advanced }
+      - { name: Spring Boot, level: proficient }
   - icon: shield
     title: AI-Powered Engineering
-    text: Claude applied across development, testing, debugging, documentation and refactoring to raise delivery speed and software quality.
+    text: Claude across development, testing, debugging, documentation and refactoring.
+    skills:
+      - { name: Claude, level: advanced }
+      - { name: MCP, level: proficient }
 
 experience:
   - role: Senior Data Engineer
@@ -142,9 +162,9 @@ experience:
       - { name: Shell Scripting, only: pdf }
       - Airflow 3
       - AWS
-      - { name: S3, only: pdf }
-      - Aurora
-      - Athena
+      - { name: AWS S3, only: pdf }
+      - AWS Aurora
+      - AWS Athena
       - Iceberg
       - { name: PostgreSQL, only: pdf }
       - Flink
@@ -172,8 +192,9 @@ experience:
       - "Built reusable data microservices for configuration and secrets management, and partnered with source teams, analysts, and product owners to deliver reliable, quality-assured distributed data pipelines."
       - "Implemented secure SFTP/MFT and cloud data-transfer patterns, and optimized Spark workloads and Cassandra data models to **reduce batch runtimes and AWS infrastructure costs**."
       - "Established data security, privacy, and CI/CD practices across production and non-production Kubernetes environments, **processing ~500K user records daily** to power data-driven rewards."
+      - "Followed **change-management and observability practices**, with controlled, traceable releases and Kibana-based monitoring and log analysis, to keep production stable and issues quick to diagnose."
       - "Mentored junior data engineers in distributed processing, platform tooling, engineering practices, and production support."
-    tech: [Spark on Kubernetes, Scala, Airflow, Cassandra, PostgreSQL, Delta Lake, AWS S3, Solace, CI/CD]
+    tech: [Spark on Kubernetes, Scala, Airflow, Cassandra, PostgreSQL, AWS Aurora, Delta Lake, Iceberg, Trino, AWS S3, Solace, Kibana, CI/CD]
 
   - role: Senior Software Engineer
     org:
@@ -186,7 +207,7 @@ experience:
       - "Developed distributed data-processing workflows with Scala, Apache Spark, Airflow, Cassandra, PostgreSQL, and AWS S3, enabling reliable orchestration and persistence across the Nexus platform."
       - "Implemented secure SFTP and MFT integrations for bidirectional cloud-to-on-premises data movement across enterprise systems."
       - "Contributed reusable data-engineering capabilities and platform patterns that became part of the foundation of the broader Nexus Banking-as-a-Service data platform."
-    tech: [Spark on Kubernetes, Scala, Airflow, Cassandra, PostgreSQL, AWS S3]
+    tech: [Spark on Kubernetes, Scala, Airflow, Cassandra, PostgreSQL, AWS Aurora, AWS S3, AWS DMS]
 
   - role: Senior Technical Consultant
     org: Iris Software
@@ -232,10 +253,10 @@ skills:
     items: [Airflow 3, Oozie]
   - title: Cloud & Platform
     filter: platform
-    items: [AWS, Kubernetes, Docker, GitHub Actions, S3, Athena, Vault, HDFS]
+    items: [AWS, Kubernetes, Docker, GitHub Actions, AWS S3, AWS Athena, Vault, HDFS]
   - title: Data Stores & Messaging
     filter: data
-    items: [Cassandra, Amazon Aurora, PostgreSQL, Oracle, DuckDB, Kafka, Solace]
+    items: [Cassandra, AWS Aurora, PostgreSQL, Oracle, DuckDB, Kafka, Solace]
   - title: AI Tools
     filter: tooling
     items: [Claude, MCP]
@@ -279,10 +300,10 @@ projects:                                           # site only
     tags: [Spark Streaming, Kafka]
 
 certifications:
-  - { name: AWS Certified AI Practitioner, year: 2025 }
-  - { name: "Astronomer: DAG Authoring for Apache Airflow 3", year: 2025 }
-  - { name: Microsoft Azure Data Fundamentals (DP-900) }
-  - { name: MongoDB M101P }
+  # The site merges certifications and education into one tracker sorted by year (newest first); issuer is site only.
+  - { name: AWS Certified AI Practitioner, issuer: Amazon Web Services, year: 2025 }
+  - { name: "Astronomer: DAG Authoring for Apache Airflow 3", issuer: Astronomer, year: 2025 }
+  - { name: Microsoft Azure Data Fundamentals (DP-900), issuer: Microsoft, year: 2021 }
 
 education:
   - degree: Bachelor of Engineering in Information Technology

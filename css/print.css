@@ -19,7 +19,7 @@ body {
 .toast,
 .skip-link,
 .js-only,
-.contact__copy {
+.contact-card__action {
   display: none !important;
 }
 
@@ -58,7 +58,8 @@ a {
 
 .card,
 .metric,
-.contact {
+.contact-card,
+.tracker {
   background: none !important;
   border: 1px solid #bbb !important;
   box-shadow: none !important;

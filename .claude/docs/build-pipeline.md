@@ -26,6 +26,8 @@ resume.yaml ──► build/build.mjs ──► dist/            ──► GitHu
 - Any string may be per-target: `{ site: "…", pdf: "…" }` (e.g. the CBA org line, the SC Nexus role title).
 - List items (summary paragraphs, bullets, tech tags) may be `{ text: "…", only: site | pdf }` to appear in one output only.
 - Top-level keys: `site`, `person`, `resume` (`filename`, `max_pages`), `forbidden_terms`, `summary`, `highlights`, `sections`, `focus`, `experience`, `skill_filters`, `skills`, `projects`, `certifications`, `education`. Unknown keys fail the build (typo guard).
+- `focus[].skills` (site only) lists the skills on each "What I build" card as `{ name, level }` with `level` = `expert` (3 dots) | `advanced` (2) | `proficient` (1). Levels are self-assessed; an unknown level fails the build. The cards use CSS subgrid so icon, title, text and skill list align across the row (4 across ≥ 64rem, 2 × 2 ≥ 40rem, stacked below).
+- `highlights` (hero metrics, site only) is optional: `highlights: []` hides the row; each entry needs `value` and `label`.
 - Validation fails the build for: missing required fields, bad dates (`YYYY-MM` or `present`), `focus.icon` not in `assets/icons/sprite.svg`, unknown skill-filter ids, unbalanced `**`, a `site.url` that is not `https://…/`.
 
 ## Guard rails (build fails, nothing is published)

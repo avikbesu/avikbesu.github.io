@@ -25,6 +25,13 @@ export function month(value) {
   return { label: `${MONTHS[+m[2] - 1]} ${m[1]}`, iso: String(value) };
 }
 
+/** Skill levels on the "What I build" cards: visible label + number of filled dots (out of 3). */
+export const LEVELS = {
+  expert: { label: "Expert", dots: 3 },
+  advanced: { label: "Advanced", dots: 2 },
+  proficient: { label: "Proficient", dots: 1 },
+};
+
 /** Bare-domain or URL -> absolute https URL. */
 // Bare "host/path" values become https URLs; LinkedIn is normalised to its canonical www host.
 export const url = (value) => {

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import yaml from "js-yaml";
-import { month } from "./text.mjs";
+import { LEVELS, month } from "./text.mjs";
 
 export const TARGETS = ["site", "pdf"];
 
@@ -41,8 +41,16 @@ function validate(d, root) {
   need(Array.isArray(d.summary) && d.summary.length > 0, "summary must be a non-empty list");
 
   const sprite = fs.readFileSync(path.join(root, "assets/icons/sprite.svg"), "utf8");
+  (d.highlights ?? []).forEach((h, i) => {
+    need(str(h.value) && str(h.label), `highlights[${i}] needs both value and label`);
+  });
+
   (d.focus ?? []).forEach((f, i) => {
     need(sprite.includes(`id="icon-${f.icon}"`), `focus[${i}].icon "${f.icon}" is not in assets/icons/sprite.svg`);
+    (f.skills ?? []).forEach((s, j) => {
+      need(str(s.name), `focus[${i}].skills[${j}].name is required`);
+      need(s.level in LEVELS, `focus[${i}].skills[${j}] ("${s.name}") has level "${s.level}"; use ${Object.keys(LEVELS).join(" | ")}`);
+    });
   });
 
   const filterIds = new Set((d.skill_filters ?? []).map((f) => f.id));

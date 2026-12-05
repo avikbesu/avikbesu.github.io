@@ -201,22 +201,6 @@
   text-wrap: pretty;
 }
 
-/* Bio lines use the full width of the hero box (no empty right-hand gap).
-   The second line is a supporting tagline: one size down so it stays on a single line on desktop. */
-.hero__bio + .hero__bio {
-  margin-top: var(--space-3);
-  font-size: var(--text-base);
-}
-
-.hero__cta,
-.hero__links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3) var(--space-4);
-  margin-top: var(--space-6);
-}
-
 /* Highlight cards span the full container: 2 columns on small screens, 4 on wide ones */
 .metrics {
   display: grid;

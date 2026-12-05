@@ -33,7 +33,7 @@ Start simpler if wanted (one `style.css` + one `script.js`), but keep the **inte
 
 1. **Skip link** → `#main-content`
 2. **Header / nav** — sticky; brand, anchor links, theme toggle, hamburger < 768px
-3. **Hero** (`#about`) — name (`h1`), role, 2–3 sentence summary, primary CTAs (resume, contact), social links, 3–4 headline metrics
+3. **Hero** (`#about`) — eyebrow, name (`h1`), role, one summary paragraph (the site-only `summary` entries joined), optional headline metrics (`highlights`). No buttons or social links in the hero: the résumé download lives in the footer, social links in Contact
 4. **Focus areas** — 3–4 cards describing what you do (icon, title, one line)
 5. **Experience** (`#experience`) — reverse-chronological timeline
 6. **Skills** (`#skills`) — grouped by category, optional filter

@@ -4,10 +4,10 @@ Principles: **clarity over decoration, content first, consistent rhythm, fast, a
 
 ## Hero
 - `h1` = your name. Directly under: role/positioning line, then a 2–3 sentence summary led by outcomes, not adjectives.
-- ≤ 3 CTAs, exactly **one primary** (e.g. Download résumé or Contact). Secondary = jump link; tertiary = outline/social.
-- 3–4 **metric cards** (number + label). Only real, defensible numbers.
+- No CTA buttons or social links in the hero (typography only). The résumé download is a footer link; email, LinkedIn and GitHub are in Contact.
+- Optional **metric cards** (number + label), rendered only when `highlights` is non-empty. Only real, defensible numbers.
 - Subtle radial glow background is fine; keep it decorative (`aria-hidden`, no layout impact).
-- Whole hero fits in the first viewport at 360×640 with the primary CTA visible.
+- Whole hero fits in the first viewport at 360×640.
 
 ## Navigation
 - Sticky, translucent (`backdrop-filter: blur`) with a solid fallback color via `@supports not`.

@@ -280,24 +280,9 @@ export function renderSite(d, ver) {
           <h1 id="hero-name" class="hero__name">${esc(p.name)}</h1>
           <p class="hero__title">${esc(p.headline)}</p>
 
-          ${summary.map((para) => `<p class="hero__bio">\n            ${inline(para.text)}\n          </p>`).join("\n")}
-
-          <div class="hero__cta">
-            <a class="btn btn--primary" href="#contact">
-              Get in touch
-              ${icon("arrow-right")}
-            </a>
-            <a class="btn btn--secondary" href="${esc(pdfPath)}" download>
-              ${icon("download")}
-              Download r&eacute;sum&eacute; (PDF)
-            </a>
-            <a class="btn btn--ghost" href="#experience">View experience</a>
-          </div>
-
-          <div class="hero__links">
-            ${external(p.github, p.github, "github")}
-            ${external(p.linkedin, p.linkedin, "linkedin")}
-          </div>
+          <p class="hero__bio">
+            ${summary.map((para) => inline(para.text)).join(" ")}
+          </p>
 
 ${renderMetrics(d.highlights)}
         </div>
@@ -405,6 +390,10 @@ ${renderMetrics(d.highlights)}
     <div class="container site-footer__inner">
       <p>&copy; ${new Date().getFullYear()} ${esc(p.name)}</p>
       <div class="site-footer__links">
+        <a class="link-inline" href="${esc(pdfPath)}" download>
+          ${icon("download")}
+          Download r&eacute;sum&eacute; (PDF)
+        </a>
         <a class="link-inline" href="#top">
           ${icon("arrow-up")}
           Back to top

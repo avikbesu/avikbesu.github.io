@@ -4,10 +4,11 @@ Principles: **clarity over decoration, content first, consistent rhythm, fast, a
 
 ## Hero
 - `h1` = your name. Directly under: role/positioning line, then a 2–3 sentence summary led by outcomes, not adjectives.
-- No CTA buttons or social links in the hero (typography only). The résumé download is a footer link; email, LinkedIn and GitHub are in Contact.
+- Above the name: a pill with a decorative accent dot, `role • employer` (employer in bold), from `person.badge`. It wraps with softer corners below 40rem.
+- 3 CTAs, exactly **one primary** (Download résumé PDF); the other two are `btn--secondary` (Explore experience jump link, Connect on LinkedIn in a new tab). Under them, LinkedIn and GitHub text links.
 - Optional **metric cards** (number + label), rendered only when `highlights` is non-empty. Only real, defensible numbers.
 - Subtle radial glow background is fine; keep it decorative (`aria-hidden`, no layout impact).
-- Whole hero fits in the first viewport at 360×640.
+- Whole hero fits in the first viewport at 360×640 with the primary CTA visible.
 
 ## Navigation
 - Sticky, translucent (`backdrop-filter: blur`) with a solid fallback color via `@supports not`.

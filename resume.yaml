@@ -25,7 +25,8 @@ person:
   name: Avik Mandal
   initials: AM
   headline: Senior Data & AI-Powered Engineer
-  keywords: [Distributed Data Systems, AWS]        # hero eyebrow "A · B", PDF header "A | B"
+  keywords: [Distributed Data Systems, AWS]        # PDF header "A | B" (not shown on the website)
+  badge: { role: Senior Data Engineer, org: Commonwealth Bank of Australia }   # site only: pill above the name, "role • org"
   email: avik.burdwan@gmail.com
   phone: "+91 98860 30416"      # PDF header ONLY — the build fails if these digits reach the website
   linkedin: linkedin.com/in/avikmandal

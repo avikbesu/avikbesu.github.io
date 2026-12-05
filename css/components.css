@@ -96,15 +96,6 @@
   color: var(--color-fg);
 }
 
-.btn--ghost {
-  color: var(--color-fg);
-}
-
-.btn--ghost:hover {
-  background-color: var(--color-accent-subtle);
-  color: var(--color-fg);
-}
-
 .icon-btn {
   width: var(--target-size);
   background-color: transparent;

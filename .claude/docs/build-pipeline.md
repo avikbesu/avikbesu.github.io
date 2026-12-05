@@ -27,6 +27,7 @@ resume.yaml ──► build/build.mjs ──► dist/            ──► GitHu
 - List items (summary paragraphs, bullets, tech tags) may be `{ text: "…", only: site | pdf }` to appear in one output only.
 - Top-level keys: `site`, `person`, `resume` (`filename`, `max_pages`), `forbidden_terms`, `summary`, `highlights`, `sections`, `focus`, `experience`, `skill_filters`, `skills`, `projects`, `certifications`, `education`. Unknown keys fail the build (typo guard).
 - `focus[].skills` (site only) lists the skills on each "What I build" card as `{ name, level }` with `level` = `expert` (3 dots) | `advanced` (2) | `proficient` (1). Levels are self-assessed; an unknown level fails the build. The cards use CSS subgrid so icon, title, text and skill list align across the row (4 across ≥ 64rem, 2 × 2 ≥ 40rem, stacked below).
+- `person.badge` (`{ role, org }`, site only, required) is the pill above the name, rendered as `role • org`. `person.keywords` now only feeds the PDF header (`headline | A | B`).
 - `highlights` (hero metrics, site only) is optional: `highlights: []` hides the row; each entry needs `value` and `label`.
 - Validation fails the build for: missing required fields, bad dates (`YYYY-MM` or `present`), `focus.icon` not in `assets/icons/sprite.svg`, unknown skill-filter ids, unbalanced `**`, a `site.url` that is not `https://…/`.
 

@@ -276,13 +276,39 @@ export function renderSite(d, ver) {
     <section id="about" class="hero" aria-labelledby="hero-name">
       <div class="container">
         <div class="hero__inner">
-          <p class="hero__eyebrow">${esc(p.keywords.join(" · "))}</p>
+          <p class="hero__badge">
+            <span class="hero__badge-dot" aria-hidden="true"></span>
+            <span>${esc(p.badge.role)}</span>
+            <span aria-hidden="true">&bull;</span>
+            <strong>${esc(p.badge.org)}</strong>
+          </p>
           <h1 id="hero-name" class="hero__name">${esc(p.name)}</h1>
           <p class="hero__title">${esc(p.headline)}</p>
 
           <p class="hero__bio">
             ${summary.map((para) => inline(para.text)).join(" ")}
           </p>
+
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="${esc(pdfPath)}" download>
+              ${icon("download")}
+              Download r&eacute;sum&eacute; PDF
+            </a>
+            <a class="btn btn--secondary" href="#experience">
+              Explore experience
+              ${icon("chevron-down")}
+            </a>
+            <a class="btn btn--secondary" href="${esc(url(p.linkedin))}" target="_blank" rel="noopener noreferrer">
+              ${icon("linkedin")}
+              Connect on LinkedIn${NEW_TAB}
+            </a>
+          </div>
+
+          <div class="hero__links">
+            ${external(p.linkedin, p.linkedin, "linkedin")}
+            <span class="hero__links-sep" aria-hidden="true"></span>
+            ${external(p.github, p.github, "github")}
+          </div>
 
 ${renderMetrics(d.highlights)}
         </div>
@@ -390,10 +416,6 @@ ${renderMetrics(d.highlights)}
     <div class="container site-footer__inner">
       <p>&copy; ${new Date().getFullYear()} ${esc(p.name)}</p>
       <div class="site-footer__links">
-        <a class="link-inline" href="${esc(pdfPath)}" download>
-          ${icon("download")}
-          Download r&eacute;sum&eacute; (PDF)
-        </a>
         <a class="link-inline" href="#top">
           ${icon("arrow-up")}
           Back to top

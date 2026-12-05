@@ -36,6 +36,7 @@ function validate(d, root) {
   for (const k of ["name", "initials", "headline", "email", "linkedin", "github"]) {
     need(str(d.person?.[k]), `person.${k} is required`);
   }
+  for (const k of ["role", "org"]) need(str(d.person?.badge?.[k]), `person.badge.${k} is required`);
   need(str(d.site?.url) && /^https:\/\/.+\/$/.test(d.site.url), "site.url must be an https URL ending in /");
   need(str(d.resume?.filename) && d.resume.filename.endsWith(".pdf"), "resume.filename must end in .pdf");
   need(Array.isArray(d.summary) && d.summary.length > 0, "summary must be a non-empty list");
